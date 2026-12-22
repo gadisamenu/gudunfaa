@@ -1,0 +1,65 @@
+# Local development services. Run the Go API/worker and the web app on the host
+# (see README), or everything in containers with: docker compose --profile app up
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hambaa
+      POSTGRES_PASSWORD: hambaa
+      POSTGRES_DB: hambaa
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hambaa"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    profiles: [app]
+    image: hambaa-backend
+    build: { context: ./backend, target: api }
+    command: ["/app/ctl", "migrate"]
+    environment: &backend-env
+      DATABASE_URL: postgres://hambaa:hambaa@postgres:5432/hambaa?sslmode=disable
+      PUBLIC_BASE_URL: http://localhost:3000
+      MEDIA_DIR: /data/media
+      DATA_DIR: /data
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    profiles: [app]
+    image: hambaa-backend
+    command: ["/app/api"]
+    environment: *backend-env
+    ports: ["8080:8080"]
+    volumes: [files:/data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    profiles: [app]
+    image: hambaa-backend-worker
+    build: { context: ./backend, target: worker }
+    command: ["/app/worker"]
+    environment: *backend-env
+    volumes: [files:/data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    profiles: [app]
+    build: ./web
+    environment:
+      API_URL: http://api:8080
+      ORIGIN: http://localhost:3000
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  # Recordings, backups and exports when no S3 bucket is set.
+  files:

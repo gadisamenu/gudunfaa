@@ -1,0 +1,85 @@
+version: "2"
+
+overrides:
+  go:
+    overrides:
+      - db_type: uuid
+        go_type: github.com/google/uuid.UUID
+      - db_type: uuid
+        nullable: true
+        go_type:
+          import: github.com/google/uuid
+          type: UUID
+          pointer: true
+      - db_type: timestamptz
+        go_type: time.Time
+      - db_type: timestamptz
+        nullable: true
+        go_type:
+          type: time.Time
+          pointer: true
+      - db_type: date
+        go_type: time.Time
+      - db_type: date
+        nullable: true
+        go_type:
+          type: time.Time
+          pointer: true
+
+# One block per module: each module only gets queries over its own tables.
+sql:
+  - engine: postgresql
+    schema: migrations
+    queries: queries/identity.sql
+    gen:
+      go: { package: identitydb, out: internal/identity/identitydb, sql_package: pgx/v5, emit_pointers_for_null_types: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/catalog.sql
+    gen:
+      go: { package: catalogdb, out: internal/catalog/catalogdb, sql_package: pgx/v5, emit_pointers_for_null_types: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/archive.sql
+    gen:
+      go: { package: archivedb, out: internal/archive/archivedb, sql_package: pgx/v5, emit_pointers_for_null_types: true, emit_json_tags: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/events.sql
+    gen:
+      go: { package: eventsdb, out: internal/events/eventsdb, sql_package: pgx/v5, emit_pointers_for_null_types: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/contributions.sql
+    gen:
+      go: { package: contributionsdb, out: internal/contributions/contributionsdb, sql_package: pgx/v5, emit_pointers_for_null_types: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/consent.sql
+    gen:
+      go: { package: consentdb, out: internal/consent/consentdb, sql_package: pgx/v5, emit_pointers_for_null_types: true, emit_json_tags: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/audit.sql
+    gen:
+      go: { package: auditdb, out: internal/audit/auditdb, sql_package: pgx/v5, emit_pointers_for_null_types: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/moderation.sql
+    gen:
+      go: { package: moderationdb, out: internal/moderation/moderationdb, sql_package: pgx/v5, emit_pointers_for_null_types: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/media.sql
+    gen:
+      go: { package: mediadb, out: internal/media/mediadb, sql_package: pgx/v5, emit_pointers_for_null_types: true, emit_json_tags: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/exports.sql
+    gen:
+      go: { package: exportsdb, out: internal/exports/exportsdb, sql_package: pgx/v5, emit_pointers_for_null_types: true }
+  - engine: postgresql
+    schema: migrations
+    queries: queries/learn.sql
+    gen:
+      go: { package: learndb, out: internal/learn/learndb, sql_package: pgx/v5, emit_pointers_for_null_types: true }

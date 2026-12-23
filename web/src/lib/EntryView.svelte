@@ -2,14 +2,22 @@
 	import Icon from '#lib/Icon.svelte';
 	import { regionName, translator, type Lang, type MessageKey } from '#lib/i18n.ts';
 	import type { Entry } from '#lib/types.ts';
+	import type { Snippet } from 'svelte';
 
-	let { entry, lang, heading = 'h1' }: { entry: Entry; lang: Lang; heading?: 'h1' | 'h2' } = $props();
+	let {
+		entry,
+		lang,
+		heading = 'h1',
+		actions,
+		media
+	}: { entry: Entry; lang: Lang; heading?: 'h1' | 'h2'; actions?: Snippet; media?: Snippet } = $props();
 	const t = $derived(translator(lang));
 	const sub = $derived(heading === 'h1' ? 'h2' : 'h3');
 </script>
 
 <article class="entry">
 	<header class="entry-hero">
+		<div>
 		<svelte:element this={heading} class="headword" lang="om">{entry.headword}</svelte:element>
 		<div class="cluster cluster-sm">
 			{#if entry.part_of_speech}<span class="pos">{entry.part_of_speech}</span>{/if}
@@ -19,7 +27,10 @@
 				<span class="badge badge-warn">{t('restricted')}</span>
 			{/if}
 		</div>
+		</div>
+		{@render actions?.()}
 	</header>
+	{@render media?.()}
 
 	<section class="entry-section">
 		<svelte:element this={sub}>{t('meanings')}</svelte:element>
@@ -28,10 +39,10 @@
 				<li class="sense">
 					<span class="num" aria-hidden="true">{i + 1}</span>
 					<div>
+						{#if sense.region}<p class="sense-region flush">{regionName(lang, sense.region)}</p>{/if}
 						<p class="sense-def" lang={sense.definition_lang}>{sense.definition}</p>
 						<div class="sense-meta">
 							<span class="chip">{sense.definition_lang === 'om' ? t('def_in_om') : t('def_in_en')}</span>
-							{#if sense.region}<span class="chip"><Icon name="map" />{regionName(lang, sense.region)}</span>{/if}
 						</div>
 						{#if sense.usage_note}<p class="usage"><strong>{t('usage_note')}:</strong> {sense.usage_note}</p>{/if}
 						{#if sense.examples.length}

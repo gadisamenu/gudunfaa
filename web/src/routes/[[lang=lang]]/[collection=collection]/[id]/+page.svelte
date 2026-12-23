@@ -31,6 +31,6 @@
 
 	<div class="with-aside">
 		<WorkView work={w} lang={data.lang} recordings={data.audio} />
-		<ItemAside lang={data.lang} credits={data.credits} sharing={w.sharing} version={w.version} path={`/${data.spec.slug}/${w.id}`} error={form?.error} />
+		<ItemAside lang={data.lang} credits={data.credits} sharing={w.sharing} version={w.version} versions={data.versions} path={`/${data.spec.slug}/${w.id}`} error={form?.error} />
 	</div>
 </div>

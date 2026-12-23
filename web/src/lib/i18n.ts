@@ -4,7 +4,7 @@
 export type Lang = 'om' | 'en';
 
 const om = {
-	site_name: 'Kuusaa Aadaa Oromoo',
+	site_name: 'Gudunfaa',
 	tagline: 'Afaan fi aadaa Oromoo hawaasa waliin kuusuu fi qooduu.',
 	humble:
 		'Kuusaan kun hawaasa waliin guddata. Aadaa Oromoo guutummaatti hin ibsu; sagalee hawaasaa hedduu walitti qaba.',
@@ -151,7 +151,7 @@ const om = {
 	err_cannot_widen_sharing: "Sakatta'aan nama dabalataaf banuu hin danda'u.",
 	err_needs_contributor_agreement: "Kan jalqaba gumaache qofatu nama dabalataaf banuu danda'a.",
 	err_invalid_form: "Odeeffannoon tokko sirrii miti. Mirkaneessii irra deebi'ii yaali.",
-	site_sub: "Afaan · Aadaa · Seenaa",
+	site_sub: "Kuusaa Aadaa Oromoo",
 	skip_to_content: "Gara qabiyyeetti darbi",
 	menu: "Baafata",
 	signed_in_as: "Akka kanaan seente",
@@ -597,13 +597,29 @@ const om = {
 	open_data_1: "Wantoota uummataaf banaa ta'an, maqaa gumaachitootaa fi hayyama isaanii waliin.",
 	open_data_2: "Sagalee qophaa'e (M4A) fi naannolee.",
 	open_data_3: "Bifa JSON Lines fi ibsa bifichaa (README) waliin.",
-	open_data_4: "Herregni, imeeliin fi wantoonni hawaasa qofaaf ta'an hin dabalaman."
+	open_data_4: "Herregni, imeeliin fi wantoonni hawaasa qofaaf ta'an hin dabalaman.",
+	governed_badge: "Hawaasaan kan hogganamu",
+	promise_title: "Waadaa hawaasaa",
+	promise_removable: "Ni haqama",
+	promise_removable_body: "Gaaffii booda battalumatti ni dhokfama; guyyaa 30 keessatti guutummaatti ni haqama.",
+	daily_title: "Barnoota guyyaa",
+	daily_body: "Jecha, mammaaksa fi hiibboo guyyaa guyyaan filataman.",
+	all_paths: "Daandiiwwan barnootaa hunda",
+	see_meaning: "Hiika ilaali",
+	regions_body: "Wanti hundi naannoo ykn diyaaspooraa qabaachuu danda'a. Loqodaan tokkollee qofaa isaa sirrii jedhamee hin ilaalamu.",
+	history_note: "Yeroo fi eenyuun akka jijjiirame qofa agarsiifama; barreeffamni duraa dhokataa ta'ee hafa.",
+	safety_title: "Haquu fi gabaasa",
+	safety_body: "Gumaachitoonni wanta isaanii battalumatti dhoksuu danda'u; kan dhokfame guyyaa 30 booda ni haqama.",
+	footer_blurb: "Kuusaa afaanii fi aadaa Oromoo hawaasaan bulchamu.",
+	open_data_title: "Daataa banaa",
+	open_data_body: "Kuusaa ummataa guutuu buufadhu.",
+	more_collections: "Kuusaawwan biroo",
 };
 
 export type MessageKey = keyof typeof om;
 
 const en: Record<MessageKey, string> = {
-	site_name: 'Oromo Cultural Archive',
+	site_name: 'Gudunfaa',
 	tagline: 'Preserving and sharing Oromo language and culture, together with its communities.',
 	humble:
 		'This archive grows with its communities. It does not define Oromo culture; it gathers many voices.',
@@ -750,7 +766,7 @@ const en: Record<MessageKey, string> = {
 	err_cannot_widen_sharing: 'Reviewers can restrict who sees an entry, not widen it.',
 	err_needs_contributor_agreement: 'Only the original contributor can make this visible to more people.',
 	err_invalid_form: 'Something in the form is not valid. Please check and try again.',
-	site_sub: "Language · Culture · Memory",
+	site_sub: "Oromo Cultural Archive",
 	skip_to_content: "Skip to content",
 	menu: "Menu",
 	signed_in_as: "Signed in as",
@@ -1196,7 +1212,23 @@ const en: Record<MessageKey, string> = {
 	open_data_1: "Public items with their credits and licences.",
 	open_data_2: "Playable recordings (M4A) and regions.",
 	open_data_3: "JSON Lines, with a README that explains the format.",
-	open_data_4: "No accounts, emails or community-only items."
+	open_data_4: "No accounts, emails or community-only items.",
+	governed_badge: "Community-governed",
+	promise_title: "Our promise",
+	promise_removable: "Removable",
+	promise_removable_body: "Hidden as soon as you ask; deleted completely within 30 days.",
+	daily_title: "Today's learning",
+	daily_body: "A word, a proverb and a riddle, picked fresh each day.",
+	all_paths: "All learner paths",
+	see_meaning: "See meaning",
+	regions_body: "Any item can carry a region or diaspora tag. No single variety is treated as the only correct one.",
+	history_note: "Shows when and by whom; earlier text stays private.",
+	safety_title: "Safety & removal",
+	safety_body: "Contributors can hide their own items at once; hidden items are deleted after 30 days.",
+	footer_blurb: "A community-governed archive of Oromo language and culture.",
+	open_data_title: "Open data",
+	open_data_body: "Download the whole public archive.",
+	more_collections: "More collections",
 };
 
 const messages: Record<Lang, Record<MessageKey, string>> = { om, en };

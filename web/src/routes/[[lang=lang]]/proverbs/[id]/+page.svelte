@@ -33,6 +33,6 @@
 			<ProverbView proverb={p} lang={data.lang} />
 			<Recordings lang={data.lang} items={data.audio} />
 		</div>
-		<ItemAside lang={data.lang} credits={data.credits} sharing={p.sharing} version={p.version} path={`/proverbs/${p.id}`} error={form?.error} />
+		<ItemAside lang={data.lang} credits={data.credits} sharing={p.sharing} version={p.version} versions={data.versions} path={`/proverbs/${p.id}`} error={form?.error} />
 	</div>
 </div>

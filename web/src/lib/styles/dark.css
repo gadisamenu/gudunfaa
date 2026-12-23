@@ -1,37 +1,40 @@
 /* Dark palette. The layout loads this with media="all" (dark),
    "not all" (light) or the system preference, so it lives in one place. */
 :root:root {
-	--paper: #12100e;
-	--surface: #1a1714;
-	--surface-2: #221e1a;
-	--ink: #f1ece5;
-	--ink-2: #cbc3b8;
-	--muted: #998f83;
-	--line: #2a2520;
-	--line-strong: #3b342d;
+	--tri-white: #353534;
+	--paper: #131313;
+	--surface: #1c1b1b;
+	--surface-2: #201f1f;
+	--surface-3: #2a2a2a;
+	--ink: #e5e2e1;
+	--ink-2: #d5c3c0;
+	--muted: #ab9894;
+	--line: #3d3534;
+	--line-strong: #544946;
 
-	--brand: #e2685a;
-	--brand-hover: #ec8577;
-	--brand-ink: #f4b0a6;
-	--brand-soft: #331a16;
-	--brand-deep: #0c0a09;
-	--on-brand: #1d0806;
-	--deep-line: #2a2520;
-	--accent: #7cc48f;
-	--accent-soft: #172a1d;
-	--mark-edge: #3b342d;
+	--brand: #ffb4ab;
+	--brand-hover: #ffcdc7;
+	--brand-ink: #ffdad6;
+	--brand-soft: #3b1714;
+	--brand-deep: #0e0e0e;
+	--on-brand: #690005;
+	--deep-line: #2a2a2a;
+	--accent: #79db8d;
+	--accent-ink: #c5ffca;
+	--accent-soft: #10331d;
+	--mark-edge: #3d3534;
 
-	--ok: #74cc98;
-	--ok-soft: #142a1d;
-	--warn: #e5b866;
-	--warn-soft: #2b2413;
-	--danger: #f08b82;
-	--danger-soft: #321b19;
-	--info: #8fb9e6;
-	--info-soft: #152233;
+	--ok: #79db8d;
+	--ok-soft: #10331d;
+	--warn: #ffb68a;
+	--warn-soft: #3a2210;
+	--danger: #ffb4ab;
+	--danger-soft: #3b1714;
+	--info: #a0caff;
+	--info-soft: #0f2236;
 
 	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
 	--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
-	--focus-ring: 0 0 0 3px rgb(226 104 90 / 0.35);
+	--focus-ring: 0 0 0 3px rgb(255 180 171 / 0.35);
 	color-scheme: dark;
 }
